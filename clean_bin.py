@@ -16,7 +16,7 @@ def empty_recycle_bin():
             import winshell
             winshell.recycle_bin().empty(confirm=False, show_progress=False, sound=True)
         elif system == "Linux":
-            # Common Linux trash path (freedesktop.org spec) recycle bin
+            # Common Linux trash path (freedesktop.org spec) recycle bin path
             os.system("rm -rf ~/.local/share/Trash/*")
         elif system == "Darwin":  # macOS
             os.system("rm -rf ~/.Trash/*")
