@@ -1,0 +1,22 @@
+name: Security Scan
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  trivy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: 'fs'          # Scans the project files
+          scan-ref: '.'           # Scan the current directory
+          format: 'table'          # Output results in a readable table
+          exit-code: '1'           # Fail the build if vulnerabilities are found
+          severity: 'CRITICAL,HIGH' # Only look for serious issues
